@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Asynchronous Result using Async and Await</h2>
+    <p id="result"></p>
+    <script> 
+        function fetchData() {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    resolve("Data fetched successfully!");
+                }, 2000);
+            });
+        }
+
+        async function displayResult() {
+            const result = await fetchData();
+            document.getElementById("result").textContent = result;
+        }
+
+        displayResult();
+    </script>
+</body>
+</html>
